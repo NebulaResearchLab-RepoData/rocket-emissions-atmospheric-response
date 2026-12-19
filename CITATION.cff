@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these research materials, please cite this repository."
+title: "Scaling Rocket Launch Activity and Upper-Atmospheric Response"
+type: software
+authors:
+  - family-names: Tangap
+    given-names: Derick F.
+    orcid: "https://orcid.org/0009-0005-5814-5768"
+repository-code: "https://github.com/NebulaResearchLab-RepoData/rocket-emissions-atmospheric-response"
+keywords:
+  - atmospheric science
+  - rocket emissions
+  - stratosphere
+  - atmospheric composition
+  - black carbon
