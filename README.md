@@ -21,16 +21,17 @@ This investigation examines how launch frequency, propulsion technology, fleet c
 | --- | --- |
 | Research abstract | [PDF](publications/CAS590_Abstract_IEEE.pdf) · [LaTeX source](publications/CAS590_Abstract_IEEE.tex) |
 | Research findings | [Scientific synthesis](outputs/presentation/13_scientific_findings.md) · [Plain-language findings](outputs/presentation/13_plain_english_findings.md) |
-| Original computational poster | [Archival generated poster (PDF)](outputs/presentation/13_agu_scientific_poster.pdf) |
+| Scientific poster archive | [Six-page poster, December 17 (PDF)](publications/CAS590_Scientific_Poster_2026-12-17.pdf) · [Original Notebook 13 poster](outputs/presentation/13_agu_scientific_poster.pdf) |
+| Full investigation report | [Experiment Analysis, December 14 (DOCX)](publications/CAS590_Experiment_Analysis_2026-12-14.docx) |
 | Complete figure archive | [All 17 original project figures](outputs/figures/) · [Figure index](docs/figure-index.md) |
 | Numerical outputs | [Tables](outputs/tables/) · [Supporting presentation tables](outputs/presentation/) |
 | Computational notebooks | [Notebooks 01–13](notebooks/) |
 | Source code and tests | [Python modules](src/cas590_atmosphere/) · [Verification tests](tests/) |
 | Data inventories and provenance | [Data access guide](data/README.md) · [Dataset catalog](docs/dataset_catalog.md) · [Manifest](outputs/tables/07_dataset_manifest.csv) |
-| Methodology | [Modeling assumptions](docs/modeling_assumptions.md) · [Final analysis workflow](docs/notes/final_analysis.md) |
+| Methodology | [Modeling assumptions](docs/modeling_assumptions.md) · [Final analysis workflow](docs/notes/final_analysis.md) · [Research log](docs/research_log.md) · [External source credit](docs/external_credit_log.md) |
 | References and citation | [References](docs/references.md) · [Citation metadata](CITATION.cff) |
 
-The archived computational poster is the original Notebook 13 output, not the later Canva layout. The original notebooks, tables and figures preserve the historical computational record, including legacy diagnostics; corrected diagnostics are identified in Notebook 11. The current abstract uses the terminology and citation revisions.
+The poster and full report are dated archival versions; the six-page poster predates subsequent Canva terminology and layout refinements. The Notebook 13 poster is the original computational output. The original notebooks, tables and figures preserve the historical computational record, including legacy diagnostics; corrected diagnostics are identified in Notebook 11. The current abstract uses the terminology and citation revisions.
 
 ## Reproduce the analysis
 
@@ -44,7 +45,7 @@ python -m ipykernel install --user --name cas590-atmosphere --display-name "CAS 
 pytest
 ```
 
-Set `CAS590_DATASETS_DIR` to the historical inventory directory (default: repository `data/`); set `CAS590_COMPLETION_DATASETS_DIR` to your final-input source directory (default: sibling `Datasets/`). Obtain data from the original providers, preserving the filenames expected by the loaders. Run Notebook 07 to generate the prepared inputs, then 08–13, or run `python scripts/run_completion.py --start 7`. Notebook 11 accesses the published WACCM6 archive; it does not rerun the climate model. The saved tables and figures can be inspected without external data. Full reruns require source inventories and compatible network/data access. See [data access and provenance](data/README.md).
+Set `CAS590_DATASETS_DIR` to the historical inventory directory (default: repository `data/`); set `CAS590_COMPLETION_DATASETS_DIR` to your final-input source directory (default: sibling `Datasets/`). Obtain data from the original providers, preserving the filenames expected by the loaders. Run Notebook 07 to generate the prepared inputs, then 08–13, or run `python scripts/run_completion.py --start 7`. Notebook 11 accesses the published WACCM6 archive; it does not rerun the climate model. The saved tables and figures can be inspected without external data. The archived research log records that 33 tests passed on December 12, 2026; this public transfer does not constitute a fresh end-to-end execution. Full reruns require source inventories and compatible network/data access. See [data access and provenance](data/README.md).
 
 ## Citation
 
