@@ -1,0 +1,3 @@
+above_80km_treatment,netcdf_file,generator_version,species,profile_kg,grid_report_kg,difference_kg,relative_discrepancy
+discard_above_80km,IGEL_2024_inventory.nc,1.0.0,TOTAL_ALL_SPECIES,105260161.9627889,105260161.963,-0.00021110475063323975,-2.0055522117422276e-12
+place_above_80km_in_top_layer,IGEL_2024_above80km_toplayer_inventory.nc,1.0.0,TOTAL_ALL_SPECIES,130939421.31724486,130939421.317,0.0002448558807373047,1.8699936067726825e-12

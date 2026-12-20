@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & Conda local dirs (never sync to GitHub or Drive)
+.venv/
+venv/
+env/
+.conda/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Jupyter Notebook checkpoints & caches
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS / OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Large scientific datasets & raw/interim/processed data (stored in Google Drive Cloud)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/simulations/*
+!outputs/simulations/.gitkeep
+
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.grb
+*.h5
+*.hdf5
+*.zarr/
+*.tar
+*.tar.gz
+*.tgz
+*.zip

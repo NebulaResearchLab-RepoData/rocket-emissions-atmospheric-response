@@ -1,0 +1,6 @@
+kind,test,limit
+parameter,"Inventory: ±25% shared species mass, ±10% vehicle mass and ±20% vehicle activity; uniform stress-test draws.",Illustrative ranges; does not resolve unreported species.
+numerical,Replayed nominal scenario weights on launch-profile masses; compared IGEL profile sums with grid reports.,Tests bookkeeping; not physical model validation or a direct NetCDF rate integration.
+observational,October ozone slopes resampled in 3- and 5-year blocks and compared across bands/windows.,Intervals are conditional on trend form; observing-system and retrieval errors are not quantified here.
+structural,Replayed 10/15/20 km cutoffs with/without an 80 km ceiling using bin center and fractional overlap.,Ascent-only; altitude is not a tropopause mask. No compatible coefficient for scenario-specific ozone responses.
+published_response,Retained published case-specific spread or interval without putting different metrics on one error scale.,Applies to the original experiment only; cannot propagate to modern fleet ozone without a matched forcing experiment.

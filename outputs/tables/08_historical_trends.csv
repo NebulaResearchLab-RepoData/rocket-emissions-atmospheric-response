@@ -1,0 +1,9 @@
+metric,start_year,end_year,unit,n_years,slope_per_decade
+60S_60N,1992,2001,DU/decade,10,8.17067160440905
+antarctic_60_75S,1992,2001,DU/decade,10,-6.427143249462678
+antarctic_60_80S,1992,2001,DU/decade,10,-6.718594889160663
+antarctic_eesc,1992,2001,ppt/decade,10,674.121212121212
+60S_60N,2002,2024,DU/decade,23,0.1520638259855941
+antarctic_60_75S,2002,2024,DU/decade,23,-13.000419869300563
+antarctic_60_80S,2002,2024,DU/decade,23,-13.378752740179303
+antarctic_eesc,2002,2024,ppt/decade,23,-268.4881422924899

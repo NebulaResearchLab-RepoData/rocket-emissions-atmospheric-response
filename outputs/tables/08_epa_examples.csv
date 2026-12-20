@@ -1,0 +1,5 @@
+us_ods_class,us_ods_group,chemical_name_epa,molecular_formula,cas_number,atmospheric_lifetime_years,odp1_epa_text,odp1_min,odp1_max,odp2_wmo_text,odp2_wmo_min,odp2_wmo_max,label
+I,I,CFC-11 (CCl3F) Trichlorofluoromethane,CCl3F,75-69-4,45.0,1,1.0,1.0,1,1.0,1.0,CFC-11
+I,I,CFC-12 (CCl2F2) Dichlorodifluoromethane,CCl2F2,75-71-8,100.0,1,1.0,1.0,0.82,0.82,0.82,CFC-12
+I,II,Halon 1301 (CF3Br) Bromotrifluoromethane,CF3Br,75-63-8,65.0,10,10.0,10.0,15.9,15.9,15.9,Halon 1301
+II,,HCFC-22 (CHF2Cl) Monochlorodifluoromethane,CHF2Cl,75-45-6,11.9,0.055,0.055,0.055,0.04,0.04,0.04,HCFC-22

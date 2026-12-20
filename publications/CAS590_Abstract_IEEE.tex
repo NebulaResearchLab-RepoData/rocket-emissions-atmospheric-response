@@ -1,0 +1,312 @@
+% Compile twice with pdfLaTeX. Figure data and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.68in,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,microtype,multicol,titlesec,caption,xcolor,pgfplots}
+\usepackage{cite}
+\renewcommand{\citepunct}{], [}
+\renewcommand{\citedash}{]--[}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\urlstyle{same}
+\pgfplotsset{compat=1.18}
+\hypersetup{pdftitle={Scaling Rocket Launch Activity and Middle-Atmospheric Response},
+  pdfauthor={Derick F. Tangap},pdfsubject={Rocket emissions and atmospheric chemistry}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.28in}
+\setlength{\multicolsep}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\captionsetup{hypcap=false,font=footnotesize,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=7pt}
+\definecolor{bc}{HTML}{214E70}
+\definecolor{ozone}{HTML}{00796D}
+\definecolor{warm}{HTML}{A03D25}
+\definecolor{base}{HTML}{576574}
+\pgfplotsset{panel/.style={
+  scale only axis,width=0.386\textwidth,height=3.55cm,
+  xmin=3,xmax=126,xtick={10,30,60,100},
+  xlabel={Black carbon injection (Gg/year)},
+  axis lines=left,axis line style={black!60,-},tick align=outside,
+  ymajorgrids,grid style={black!12},tick style={black!55},
+  tick label style={font=\footnotesize},label style={font=\small},
+  title style={font=\small\bfseries,at={(0,1.04)},anchor=south west},
+  every axis plot/.append style={line width=1.15pt,mark size=2.2pt},
+  every node near coord/.append style={font=\footnotesize}
+}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textcolor{bc}{doi:\nolinkurl{#1}}}}
+\newcommand{\studyurl}{https://github.com/NebulaResearchLab-RepoData/rocket-emissions-atmospheric-response}
+\begin{document}
+\lefthyphenmin=3
+\righthyphenmin=3
+\hyphenpenalty=500
+
+{\raggedright
+{\fontsize{17.5}{20}\selectfont\bfseries
+Scaling Rocket Launch Activity and Middle-Atmospheric Response\par}
+\vspace{8pt}
+{\large Derick F. Tangap\par}
+\vspace{2pt}
+School of Complex Adaptive Systems, Arizona State University\\
+\href{mailto:dtangap@asu.edu}{dtangap@asu.edu}\par}
+\vspace{5pt}\hrule
+
+\section*{Abstract}
+\begin{multicols}{2}
+\fontsize{10}{11.4}\selectfont
+The expansion of space transportation introduces gases and
+aerosol particles directly into atmospheric regions where
+their chemical composition, abundance, and injection altitude
+can influence atmospheric chemistry and stratospheric ozone
+\cite{brown2024,maloney2022,revell2025,li2026},
+with aerosol microphysics and spatial distribution further
+influencing atmospheric radiative processes
+\cite{wang2018,wang2015}.
+This investigation examines how launch frequency,
+propulsion technology, fleet composition, and emission
+altitude influence atmospheric emissions and whether the
+middle atmosphere responds proportionally to increasing
+black carbon (BC) injection. Historical emissions inventories
+\cite{brownDataset,barker2024,barkerDataset}
+informed five fleet scenarios based on 2022 launch activity.
+Eight additional scenarios reweighted 223 modeled ascents
+from the 2024 Inventory of Global Emissions by Launchers
+(IGEL) \cite{igel2026} to examine variations in launch
+frequency, vehicle composition, launch timing, and
+geographical distribution. In the mixed-fleet scenario,
+Starship test profiles replaced 10\% of kerosene-dominant
+launches without solid boosters. Relative to the 2024
+reference fleet, modeled water vapor
+($\mathrm{H_2O}$) emissions between 15 and 80~km increased
+by 80\% at equal launch count and by 13\% at equal total
+propellant mass. Reported BC emissions decreased by 9\%
+and 43\%, respectively. However, BC reporting coverage
+declined from 78.9\% to 72.5\% of weighted launches,
+leaving the direction of change in fleetwide BC emissions
+uncertain. Reanalysis of published Whole Atmosphere
+Community Climate Model version~6 (WACCM6) simulations
+\cite{maloney2022,maloneyArchive} yielded pressure- and
+area-weighted mean warming of 0.58, 1.54, and 4.23~K
+across 0.1--100~hPa for annual BC injections of 10, 30,
+and 100~Gg, respectively. A tenfold increase in BC
+injection produced 7.35 times the mean warming.
+Analysis of NASA SBUV observations \cite{nasaSBUV}
+yielded Antarctic October total column ozone trends
+at $60^\circ$--$80^\circ$S of $-13.4$ Dobson units per
+decade for 2002--2024 and $+1.0$ for 1992--2024.
+Both 95\% uncertainty intervals derived from three-year
+block resampling included zero. These findings demonstrate
+that fleet composition, propellant consumption, and
+injection altitude are essential to characterizing rocket
+emissions and that atmospheric responses can depart from
+proportional scaling. The observational analysis establishes
+the sensitivity of regional ozone trends to the selected
+observation period without attributing historical ozone
+variability directly to rocket activity.
+\end{multicols}
+
+{\small\textbf{Keywords}\enspace Rocket emissions, atmospheric composition,
+atmospheric chemistry, stratospheric ozone, black carbon aerosols,
+aerosol microphysics, chemistry--climate modeling, Earth system science.\par}
+
+% Figure 1 uses the final pressure- and area-weighted output in
+% 11_maloney_pressure_scaling.csv. Model years 2034--2049 are archive
+% samples. The three injection experiments are independent of the fleets.
+\vspace{8pt}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[panel,name=leftpanel,title={(a) Mean warming},
+  ylabel={Temperature anomaly (K)},ymin=0,ymax=6.45,ytick={0,1,2,3,4,5,6},
+  legend style={at={(0.015,0.98)},anchor=north west,draw=none,
+    fill=white,font=\footnotesize,cells={anchor=west}}]
+\addplot[warm,mark=*] coordinates
+  {(10,0.575410188)(30,1.537593076)(100,4.228253659)};
+\addlegendentry{WACCM6}
+\addplot[base,dashed,mark=none] coordinates
+  {(10,0.575410188)(30,1.726230565)(100,5.754101882)};
+\addlegendentry{Proportional benchmark}
+\draw[base,<->] (axis cs:104,4.228254)--(axis cs:104,5.754102);
+\node[font=\footnotesize,base,anchor=west,inner sep=1pt,fill=white]
+  at (axis cs:105.5,4.96) {1.53 K};
+\node[font=\footnotesize,warm,anchor=west] at (axis cs:12,0.40) {0.58};
+\node[font=\footnotesize,warm,anchor=west] at (axis cs:32,1.36) {1.54};
+\node[font=\footnotesize,warm,anchor=north west] at (axis cs:97,4.12) {4.23};
+\end{axis}
+\begin{axis}[panel,at={(leftpanel.south east)},anchor=south west,
+  xshift=1.9cm,title={(b) Scaling of atmospheric responses},
+  ylabel={Response relative to benchmark (\%)},
+  ymin=65,ymax=121,ytick={70,80,90,100,110,120}]
+\addplot[base,dashed,mark=none] coordinates {(3,100)(100,100)};
+\addplot[bc,mark=square*] coordinates
+  {(10,100)(30,102.99598)(100,99.73901)};
+\addplot[ozone,mark=triangle*,mark size=2.9pt] coordinates
+  {(10,100)(30,110.67150)(100,92.52895)};
+\addplot[warm,mark=*] coordinates
+  {(10,100)(30,89.07229)(100,73.48243)};
+\node[font=\footnotesize,bc,anchor=west,inner sep=1pt] at (axis cs:103,99.73901) {99.7\%};
+\node[font=\footnotesize,ozone,anchor=west,inner sep=1pt] at (axis cs:103,92.52895) {92.5\%};
+\node[font=\footnotesize,warm,anchor=west,inner sep=1pt] at (axis cs:103,73.48243) {73.5\%};
+\node[font=\footnotesize,ozone,anchor=south] at (axis cs:30,111.5) {110.7\%};
+\end{axis}
+\end{tikzpicture}\par
+\vspace{4pt}
+{\small
+\textcolor{bc}{\tikz\fill (0,0) rectangle (5pt,5pt);}\, BC mixing ratio
+\quad\textcolor{ozone}{\tikz\fill (0,0)--(6pt,0)--(3pt,6pt)--cycle;}\, Ozone mixing-ratio loss
+\quad\textcolor{warm}{\tikz\fill (0,0) circle (2.5pt);}\, Temperature anomaly\par}
+\captionof{figure}{
+\textbf{Middle-atmospheric responses to increasing
+black carbon injection.}
+Atmospheric anomalies were calculated in the present
+investigation from WACCM6 simulations conducted by
+Maloney et al.~\cite{maloney2022} and archived by NOAA's
+Chemical Sciences Laboratory \cite{maloneyArchive}.
+Anomalies represent 16-year means (model years 2034--2049)
+relative to the control simulation. Averages span the
+stratosphere and lower mesosphere (0.1--100~hPa),
+weighted by atmospheric layer pressure thickness and
+latitude-band area.
+\textbf{(a)} Mean warming increased from 0.58 to 4.23~K
+as annual black carbon injection increased from 10 to
+100~Gg. At the highest injection rate, modeled warming
+was 1.53~K below the proportional extrapolation from
+the 10~Gg/year experiment.
+\textbf{(b)} Each atmospheric variable is compared against
+its own proportional benchmark anchored at 10~Gg/year.
+At 100~Gg/year, the black carbon mixing-ratio increase
+reached 99.7\% of its benchmark, while warming reached
+73.5\%. Ozone mixing-ratio loss reached 110.7\% of its
+benchmark at 30~Gg/year and 92.5\% at 100~Gg/year.
+The contrasting responses illustrate differences in the
+scaling of atmospheric aerosol abundance, thermal response,
+and ozone chemistry within the published model configuration.
+Connecting lines represent comparisons between discrete
+experiments. These simulations do not establish a
+quantitative prediction of ozone loss for the 2024
+rocket fleet.}
+\label{fig:atmospheric-response}
+\end{minipage}
+
+\clearpage
+\section*{References}
+\begin{multicols}{2}
+\small
+\raggedright
+% The section heading above spans both columns.
+\begingroup
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{brown2024}
+T. F. M. Brown, M. T. Bannister, L. E. Revell,
+T. Sukhodolov, and E. Rozanov,
+``Worldwide rocket launch emissions 2019: An inventory for use in global models,''
+\textit{Earth and Space Science}, vol. 11, no. 10, Art. no. e2024EA003668, 2024.
+\doi{10.1029/2024EA003668}.
+
+\bibitem{maloney2022}
+C. M. Maloney, R. W. Portmann, M. N. Ross, and K. H. Rosenlof,
+``The climate and ozone impacts of black carbon emissions from global rocket launches,''
+\textit{Journal of Geophysical Research: Atmospheres}, vol. 127, no. 12,
+Art. no. e2021JD036373, 2022. \doi{10.1029/2021JD036373}.
+
+\bibitem{revell2025}
+L. E. Revell, M. T. Bannister, T. F. M. Brown, T. Sukhodolov, S. Vattioni,
+J. Dykema, D. J. Frame, J. Cater, G. Chiodo, and E. Rozanov,
+``Near-future rocket launches could slow ozone recovery,''
+\textit{npj Climate and Atmospheric Science}, vol. 8, Art. no. 212, 2025.
+\doi{10.1038/s41612-025-01098-6}.
+
+\bibitem{li2026}
+Y. Li, W. Feng, J. M. C. Plane, T. Wang, and M. P. Chipperfield,
+``The impact of rocket-emitted chlorine on stratospheric ozone,''
+\textit{Atmospheric Chemistry and Physics}, vol. 26, pp. 3621--3635,
+2026. \doi{10.5194/acp-26-3621-2026}.
+
+\bibitem{wang2018}
+Y. Wang, P.-L. Ma, J. Peng, R. Zhang, J. H. Jiang, R. C. Easter, and Y. L. Yung,
+``Constraining aging processes of black carbon in the Community Atmosphere Model using environmental chamber measurements,''
+\textit{Journal of Advances in Modeling Earth Systems}, vol. 10, no. 10,
+pp. 2514--2526, 2018. \doi{10.1029/2018MS001387}.
+
+\bibitem{wang2015}
+Y. Wang, J. H. Jiang, and H. Su,
+``Atmospheric responses to the redistribution of anthropogenic aerosols,''
+\textit{Journal of Geophysical Research: Atmospheres}, vol. 120, no. 18,
+pp. 9625--9641, 2015. \doi{10.1002/2015JD023665}.
+
+\bibitem{brownDataset}
+T. F. M. Brown, \textit{Rocket Launch Emission 2019 Dataset},
+NetCDF file version 1.2. Zenodo, 2024.
+\doi{10.5281/zenodo.10872533}.
+
+\bibitem{barker2024}
+C. R. Barker, E. A. Marais, and J. C. McDowell,
+``Global 3D rocket launch and re-entry air pollutant and $\mathrm{CO_2}$ emissions at the onset of the megaconstellation era,''
+\textit{Scientific Data}, vol. 11, Art. no. 1079, 2024.
+\doi{10.1038/s41597-024-03910-z}.
+
+\bibitem{barkerDataset}
+C. R. Barker and E. A. Marais,
+\textit{Global 3D Rocket Launch and Re-entry Air Pollutant and Carbon Dioxide Emissions for 2020--2022}.
+University College London Research Data Repository, 2024.
+\doi{10.5522/04/26325382}.
+
+\bibitem{igel2026}
+M. Herberhold, J. Wilken, S. Callsen, M. N\"utzel, H. Yamashita, M. Sippel,
+and S. Silvestri,
+\textit{Inventory of Global Emissions by Launchers for 2024 (IGEL 2024)},
+version 1.0. Zenodo, 2026. \doi{10.5281/zenodo.21667787}.
+
+\bibitem{maloneyArchive}
+National Oceanic and Atmospheric Administration, Chemical Sciences Laboratory,
+\textit{Maloney et al. WACCM6 Simulation Archive}, 2021.
+Control simulation and black carbon injection experiments at 10, 30, and 100~Gg/year.
+[Online]. Available:
+\href{https://csl.noaa.gov/groups/csl8/modeldata/data/Maloney_etal_2021/}
+{\textcolor{bc}{NOAA CSL model data archive}}.
+
+\bibitem{nasaSBUV}
+National Aeronautics and Space Administration, Goddard Space Flight Center,
+\textit{SBUV Version 8.7 Merged Total and Profile Ozone Data Sets},
+MOD version 2, release 3. [Online]. Available:
+\href{https://acd-ext.gsfc.nasa.gov/Data_services/merged/index.html}
+{\textcolor{bc}{NASA SBUV Merged Ozone Data Set}}.
+
+\bibitem{noaaODGI}
+National Oceanic and Atmospheric Administration, Global Monitoring Laboratory,
+\textit{Ozone Depleting Gas Index (ODGI)}.
+Antarctic equivalent effective stratospheric chlorine and halogen loading records.
+[Online]. Available:
+\href{https://gml.noaa.gov/odgi/}{\textcolor{bc}{NOAA ODGI data}}.
+
+\bibitem{epaODS}
+United States Environmental Protection Agency,
+\textit{Ozone-Depleting Substances}.
+Class I and Class II reference tables for atmospheric lifetimes and ozone depletion potentials.
+[Online]. Available:
+\href{https://www.epa.gov/ozone-layer-protection/ozone-depleting-substances}
+{\textcolor{bc}{EPA ozone-depleting substances}}.
+\end{thebibliography}
+\endgroup
+\end{multicols}
+
+\section*{Research Materials and Reproducibility}
+The computational notebooks, source code, data inventories,
+numerical outputs, complete research figures, sensitivity
+analyses, and methodological documentation supporting this
+investigation are organized within the accompanying research
+repository as these materials are released. Supporting
+atmospheric and chemical reference materials also include
+the NOAA Ozone Depleting Gas Index \cite{noaaODGI}
+and the U.S. Environmental Protection Agency's reference
+tables for ozone-depleting substances \cite{epaODS}.
+
+\medskip
+\href{\studyurl}{\textcolor{bc}{\textbf{GitHub Research Repository}}}
+\end{document}

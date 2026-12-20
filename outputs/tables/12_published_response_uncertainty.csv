@@ -1,0 +1,15 @@
+study,case,latitude_domain,season,response_du,response_pct,reported_variability_du,ci95_lower_pct,ci95_upper_pct,variability_note,transfer_to_igel
+Maloney et al. (2022),10 Gg/yr,Global (90° S–90° N),annual,-3.5,,1.3,,,"Published year-to-year variability of the anomalies, not a confidence interval",False
+Maloney et al. (2022),30 Gg/yr,Global (90° S–90° N),annual,-9.05,,1.0,,,"Published year-to-year variability of the anomalies, not a confidence interval",False
+Maloney et al. (2022),100 Gg/yr,Global (90° S–90° N),annual,-20.0,,1.2,,,"Published year-to-year variability of the anomalies, not a confidence interval",False
+Maloney et al. (2022),10 Gg/yr,North Pole,June,-16.0,,,,,Approximate polar value described in text; unreported interval,False
+Maloney et al. (2022),10 Gg/yr,South Pole,October,-6.0,,,,,Approximate polar value described in text; unreported interval,False
+Revell et al. (2025),conservative,Near-global (60° S–60° N),annual,-0.56,-0.17,,-0.48,0.13,Authors' 95% confidence interval for the percent anomaly,False
+Revell et al. (2025),ambitious,Near-global (60° S–60° N),annual,-0.95,-0.29,,-0.54,-0.04,Authors' 95% confidence interval for the percent anomaly,False
+Revell et al. (2025),ambitious,Antarctic (60–90° S),SON,,-3.9,,-9.4,1.6,Authors' 95% confidence interval for the percent anomaly,False
+Li et al. (2026),Rocket10,Near-global (60° S–60° N),annual,-0.1,-0.04,0.02,,,Reported ± spread in Table 2; not used here as a confidence interval,False
+Li et al. (2026),Rocket10,Antarctic (60–90° S),SON,-0.26,-0.2,0.08,,,Reported ± spread in Table 2; not used here as a confidence interval,False
+Li et al. (2026),Rocket52,Near-global (60° S–60° N),annual,-0.59,-0.23,0.04,,,Reported ± spread in Table 2; not used here as a confidence interval,False
+Li et al. (2026),Rocket52,Antarctic (60–90° S),SON,-2.6,-1.14,0.71,,,Reported ± spread in Table 2; not used here as a confidence interval,False
+Li et al. (2026),Rocket120,Near-global (60° S–60° N),annual,-1.3,-0.53,0.08,,,Reported ± spread in Table 2; not used here as a confidence interval,False
+Li et al. (2026),Rocket120,Antarctic (60–90° S),SON,-6.5,-2.79,2.0,,,Reported ± spread in Table 2; not used here as a confidence interval,False

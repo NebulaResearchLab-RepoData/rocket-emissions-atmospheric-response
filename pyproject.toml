@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cas590-atmosphere"
+version = "0.1.0"
+description = "CAS 590 Computational Atmospheric Research: Scaling Rocket Launch Activity and Upper-Atmospheric Response"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Derick F. Tangap, MS"},
+    {name = "Jinyang (Jay) Li, PhD"},
+    {name = "Gerry Nagtzaam, JD"},
+]
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scipy>=1.13.0",
+    "xarray>=2024.6.0",
+    "netCDF4>=1.7.0",
+    "h5netcdf>=1.3.0",
+    "h5py>=3.11.0",
+    "dask>=2024.6.0",
+    "matplotlib>=3.9.0",
+    "cftime>=1.6.0",
+    "fsspec>=2024.6.0",
+    "aiohttp>=3.9.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "jupyterlab>=4.0.0",
+    "ipykernel>=6.29.0",
+    "nbclient>=0.10.0",
+    "nbformat>=5.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

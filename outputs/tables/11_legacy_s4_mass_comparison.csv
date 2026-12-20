@@ -1,0 +1,2 @@
+scenario_id,modernized_label,fixed_ge_15km_bc_gg_yr,legacy_in_domain_bc_gg_yr,published_bc_gg_yr,fraction_of_published_bc_mass,doi,applicability,domain_note
+S4_Maloney_10Gg_BC_Benchmark,Legacy S4 high-growth fleet,6.035622435544276,6.297901459908077,10.0,0.6035622435544277,10.1029/2021JD036373,mass_only,Legacy layer centers >=15 km versus published 5–70 km single-cell source; neither an exact forcing match nor an ozone estimate.

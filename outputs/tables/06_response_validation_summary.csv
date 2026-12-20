@@ -1,0 +1,11 @@
+Check,Variable,BC_Injection_Gg_yr,Metric_Value,Metric_Name,Strat_Mean_Delta,Interpretation
+scaling_linearity,T,10.0,1.0,actual_to_linear_ratio,0.3829654503799477,near-linear
+scaling_linearity,T,30.0,0.9263017155679488,actual_to_linear_ratio,1.0642246610705934,near-linear
+scaling_linearity,T,100.0,0.8442836292314301,actual_to_linear_ratio,3.233314603170312,sub-linear
+scaling_linearity,O3,10.0,1.0,actual_to_linear_ratio,-2.5071503294626165e-08,near-linear
+scaling_linearity,O3,30.0,0.9960757540350291,actual_to_linear_ratio,-7.491934964695942e-08,near-linear
+scaling_linearity,O3,100.0,0.8167081810088885,actual_to_linear_ratio,-2.0476101850912456e-07,sub-linear
+scaling_linearity,bc_a4,10.0,1.0,actual_to_linear_ratio,5.7290653020942306e-11,near-linear
+scaling_linearity,bc_a4,30.0,0.996745641389199,actual_to_linear_ratio,1.7131262618441982e-10,near-linear
+scaling_linearity,bc_a4,100.0,0.9432456692864698,actual_to_linear_ratio,5.403916037447815e-10,near-linear
+stage1_maloney_bridge,BC,10.0,0.6035622435544277,stage1_strat_bc_over_maloney_target,6035.622435544276,forcing_bridge
